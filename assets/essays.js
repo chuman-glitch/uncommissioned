@@ -1,4 +1,5 @@
 /* Essays and statements published in full on texts.html?t=ID.
+   w = the work pictured with it; img = which of its photos; cap = caption when the photo is not of the work itself.
    Taken from uncommissioned.art (contributors pages), Dec 2026. */
 const ESSAYS = [
  {
@@ -30,7 +31,8 @@ const ESSAYS = [
    "Her writing and projects explore how artists work across disciplines and how the arts engage public life. She’s the author of Back Stages: Essays Across Art, Performance, and the Social and The Human Condition: Media Art from the Kramlich Collection, along with landmark books on art, institutions, and social change. Shannon has collaborated with museums, festivals, and civic groups worldwide, shaping projects that range from online platforms for experimental performance to site-specific dialogues on art and landscape.",
    "A Guggenheim Fellow, she’s spoken at venues from Tate Modern and MoMA to the Venice Biennial, and has worked closely with cultural partners across the Bay Area. She also directs programs for the Kramlich Collection, advises Tippet Rise Art Center, and is a founding board member of the Minnesota Street Project Foundation."
   ],
-  "w": "01-29"
+  "w": "01-10",
+  "img": "uc-emmanuel-aggrey-tieku-03.jpg"
  },
  {
   "id": "betancur-montoya",
@@ -56,7 +58,9 @@ const ESSAYS = [
    "Understanding the publicness of a work of art beyond its scale and materials and uncommitted to a medium, Sebastián’s curatorial work has engaged with public sculpture and installations traversing through performance, land-art, text, and light-based works; often intertwining curatorial practice and social/environmental activism.",
    "His work, although mostly associated with urban sculpture, has also taken shape as exhibitions, publications, residencies, workshops, art fairs, and informal initiatives in Colombia, Nassau, Doha, St. Petersburg, Berlin, London, Edinburgh, Cardiff, Shanghai, and across the GCC."
   ],
-  "w": "01-39"
+  "w": "02-01",
+  "img": "18-reception-kueba-di-indjan-curacao-2026.jpg",
+  "cap": "Kueba di Indjan, Curaçao, the evening Land Song opened, 2026"
  },
  {
   "id": "tremblin",
@@ -81,7 +85,8 @@ const ESSAYS = [
    "The process of qualifying and symbolizing these forms of urbanity activates an imagination in which the commons of urban margins are brought back to the center of attention. This approach takes the form of playful urban interventions, editorial experiments, curation, and residency programs.",
    "His research focuses on support and narrative approaches for urban intervention practices; on methods of sensible diagnostics; on the permeabilities between analog and digital in the fields of publishing and the urban environment; on protocols and processes of collaboration and co‑creation; and on the connections between creativity, microhistory, and social struggles. Notable initiatives in this vein include Éditions Carton-pâte, Paper Tigers Collection, Office de la créativité, Post-Posters, Fonds documentaire de l'Amicale du Hibou-Spectateur, and Die Gesellschaft der Stadtwanderer."
   ],
-  "w": "01-26"
+  "w": "01-26",
+  "img": "e1-tremblin-02.jpg"
  },
  {
   "id": "bythewood-porter",
@@ -101,7 +106,8 @@ const ESSAYS = [
    "At CAAM, Bythewood-Porter co-curated a range of exhibitions, including Tatyana Fazlalizadeh: Speaking to Falling Seeds (2023), Cross Colours: Black Fashion in the 20th Century (2020), The Liberator: Chronicling Black Los Angeles, 1900–1914 (2019), Making Mammy: A Caricature of Black Womanhood, 1840–1940 (2019), Los Angeles Freedom Rally, 1963 (2018), and California Bound: Slavery on the New Frontier, 1848–1865 (2018). She also contributed to How Sweet the Sound: The History of Gospel Music in Los Angeles (2018), Circles and Circuits I: History and Art of the Chinese Caribbean Diaspora (2017), and Lezley Saar: Salon des Refusés (2017).",
    "Her writing has appeared in Contemporary Art Review Los Angeles, Frieze Week, and Yesterday We Said Tomorrow for Prospect.5."
   ],
-  "w": "01-10"
+  "w": "01-04",
+  "img": "uc-cannupa-hanska-luger-00.jpg"
  },
  {
   "id": "de-hoop",
@@ -190,6 +196,7 @@ const ESSAYS = [
    "Since the late 1980s, he’s shifted from indoor interloping to thoughtful, site-specific street actions that disrupt routines and provoke new perspectives. De Hoop meticulously scouts locations, then executes interventions that are both playful and politically charged — whether it’s chalk murals, altered street signage, or spontaneous performances — later documenting them in exhibitions and publications.",
    "His work has been exhibited globally, from the São Paulo Architecture Biennale and the Canadian Centre for Architecture in Montreal to festival platforms like Nuart in Norway. It’s been featured in international art journals and catalogues, and he frequently lectures on art, urban theory, and civic space."
   ],
-  "w": "01-15"
+  "w": "01-22",
+  "img": "uc-kara-rooney-01.jpg"
  }
 ];

@@ -10,7 +10,7 @@
 <title>Texts · uncommissioned</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,300..900;1,62..125,300..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=24">
+<link rel="stylesheet" href="assets/style.css?v=25">
 <style>
 /* —— hero: title and intro on one line, then three essays with their photos, uncropped —— */
 .hero{padding-top:clamp(40px,6vw,96px);align-items:end}
@@ -20,9 +20,9 @@
 .hero .intro .t-meta{margin-top:12px}
 .feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--gap);align-items:start;border-top:1px solid var(--fg);margin-top:clamp(28px,3.5vw,52px);padding-top:var(--gap)}
 .feat{display:flex;flex-direction:column;gap:12px}
-.feat .ph{display:block;background:#262625;aspect-ratio:4/5;max-height:62vh;width:100%}
-.feat .ph img{display:block;width:100%;height:100%;object-fit:contain;transition:opacity .25s}
-.feat:hover .ph img{opacity:.88}
+.feat .ph{display:block;background:#262625;aspect-ratio:3/2;width:100%;overflow:hidden}
+.feat .ph img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.feat:hover .ph img{transform:scale(1.025)}
 .feat .k{display:flex;justify-content:space-between;gap:12px}
 .feat h2{font-family:var(--serif);font-weight:400;font-size:clamp(20px,1.7vw,27px);line-height:1.12;letter-spacing:-.01em}
 .feat:hover h2{color:var(--note)}
@@ -110,9 +110,9 @@
 </head>
 <body>
 <main id="main"></main>
-<script src="assets/data.js?v=24"></script>
-<script src="assets/essays.js?v=24"></script>
-<script src="assets/site.js?v=24"></script>
+<script src="assets/data.js?v=25"></script>
+<script src="assets/essays.js?v=25"></script>
+<script src="assets/site.js?v=25"></script>
 <script>
 header("Texts"); setAccent("signal");
 const W = id => WORKS.find(w => w.id === id);
@@ -124,6 +124,9 @@ const ALL = [
   ...TEXTS.map(x => ({...x, label:x.kind, here:false, words:""}))
 ];
 const essay = ESSAYS.find(e => e.id === qs("t"));
+/* each essay's photo, and a caption for it */
+const pic = e => e.img ? "img/" + e.img : imgSrc(W(e.w));
+const picCap = e => { const w = W(e.w); return e.cap ? esc(e.cap) : `${esc(w.artist)}, <i>${esc(w.title)}</i>, ${w.year}`; };
 
 if (essay) reader(essay); else index();
 footer();
@@ -141,11 +144,11 @@ function index(){
     </div>
   </section>
   <section class="pg"><div class="feats">${pick.map(e => { const w = W(e.w); return `<a class="feat" href="texts.html?t=${e.id}">
-      <span class="ph"><img src="${imgSrc(w)}" alt="${esc(w.artist)}, ${esc(w.title)}"></span>
+      <span class="ph"><img src="${pic(e)}" alt=""></span>
       <span class="k t-meta"><span>${esc(e.kind)}</span><span>Edition ${e.ed}</span></span>
       <h2>${esc(e.title)}</h2>
       <span class="by">${esc(e.by)}</span>
-      <span class="cap">Pictured: ${esc(w.artist)}, <i>${esc(w.title)}</i>, ${w.year}</span>
+      <span class="cap">Pictured: ${picCap(e)}</span>
     </a>`; }).join("")}</div></section>
 
   <div class="space-xl"></div>
@@ -215,7 +218,7 @@ function reader(e){
       <p class="kind t-meta">${esc(e.kind)}<br>Edition ${e.ed} · ${e.date}</p>
       <h1>${esc(e.title)}</h1>
       <p class="who"><b>${esc(e.by)}</b> · <span class="dim">${esc(e.role)}</span></p>
-      <figure class="rd-img"><a href="${workURL(w)}"><img src="${imgSrc(w)}" alt="${esc(w.artist)}, ${esc(w.title)}"></a><figcaption class="t-meta">${esc(w.artist)}, <i>${esc(w.title)}</i>, ${w.year}. ${esc(w.place)}</figcaption></figure>
+      <figure class="rd-img"><a href="${workURL(w)}"><img src="${pic(e)}" alt=""></a><figcaption class="t-meta">${picCap(e)}${e.cap ? "" : ". " + esc(w.place)}</figcaption></figure>
     </header>
     <div class="space-l"></div>
     <section class="pg grid">
