@@ -10,10 +10,19 @@
 <title>About · uncommissioned</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,300..900;1,62..125,300..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=23">
+<link rel="stylesheet" href="assets/style.css?v=24">
 <style>
 .top{padding-top:clamp(56px,9vw,140px)}
 .top h1{grid-column:1/11}
+.by-novo{grid-column:1/-1;margin-top:clamp(28px,3.5vw,52px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);align-items:baseline;border-top:1px solid var(--fg);border-bottom:1px solid var(--fg);padding:12px 0 14px;transition:background .2s,color .2s,padding .2s}
+.by-novo .t-meta{grid-column:1/3}
+.by-novo .nm{grid-column:3/10;font-family:var(--serif);font-size:clamp(26px,2.6vw,42px);line-height:1}
+.by-novo .go{grid-column:10/-1;text-align:right;font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--note)}
+.by-novo:hover{background:var(--note);color:var(--note-ink);padding-left:var(--pad);padding-right:var(--pad)}
+.by-novo:hover .t-meta,.by-novo:hover .go{color:inherit}
+.essay .body a{border-bottom:1px solid var(--note)}
+.essay .body a:hover{color:var(--note)}
+.ppl .p a:hover b{color:var(--note)}
 .essay .lede{grid-column:1/9}
 .essay .body{grid-column:3/9;margin-top:48px}
 .essay .body p+p{margin-top:1em}
@@ -25,18 +34,19 @@
 .ppl{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap)}
 .ppl .g{grid-column:span 4}
 .ppl h3{border-top:1px solid var(--fg);padding-top:10px;margin-bottom:8px}
-.ppl .p{border-top:1px solid var(--line-2);padding:14px 0 18px}
+.ppl .p{display:block;border-top:1px solid var(--line-2);padding:14px 0 18px}
 .ppl .p b{display:block;font-size:22px;font-weight:400;letter-spacing:-.01em}
 .ppl .p span{font-size:15px;color:var(--dim)}
 @media (max-width:1000px){.arts{grid-template-columns:1fr 1fr}.ppl .g{grid-column:1/-1;margin-bottom:40px}}
-@media (max-width:860px){.top h1,.essay .lede,.essay .body,.essay aside{grid-column:1/-1}.essay aside{grid-row:auto;margin-top:32px}}
+@media (max-width:860px){.by-novo .t-meta,.by-novo .nm,.by-novo .go{grid-column:1/-1;text-align:left}.by-novo .nm{margin:6px 0}.top h1,.essay .lede,.essay .body,.essay aside{grid-column:1/-1}.essay aside{grid-row:auto;margin-top:32px}}
 @media (max-width:520px){.arts{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <main>
   <section class="top pg grid">
-    <h1 class="t-1">Public art once happened everywhere. Now it mostly happens through permits.</h1>
+    <h1 class="t-1">Public art that arrives unannounced, made by artists for whoever finds it.</h1>
+    <a class="by-novo" href="https://novocollective.org" target="_blank" rel="noopener"><span class="t-meta">A project by</span><span class="nm">Nōvo Collective</span><span class="go">novocollective.org ↗</span></a>
   </section>
 
   <div class="space-l"></div>
@@ -50,7 +60,7 @@
     <div class="body t-body">
       <p>Each edition invites artists to make temporary works in public space. They go in without an unveiling and without announced locations. Audiences come across them in alleys, transit stations, vacant lots, caves and coastlines.<button class="fm" type="button" data-n="2">2</button></p>
       <p>Each edition then takes on a new landscape. The first spread across cities on five continents. The second gathered onto one island. Each is recorded on this site as a catalogue: every work, its site, its materials and its documentation.</p>
-      <p><i>uncommissioned</i> is a curatorial project of Nōvo Collective, an experimental platform for artist-led models of production, circulation and collaboration.</p>
+      <p><i>uncommissioned</i> is a curatorial project of <a href="https://novocollective.org" target="_blank" rel="noopener">Nōvo Collective</a>, an experimental platform for artist-led models of production, circulation and collaboration.</p>
     </div>
   </section>
 
@@ -67,27 +77,26 @@
     <h2 class="t-1" style="margin-bottom:40px">People</h2>
     <div class="ppl">
       <div class="g">
-        <h3 class="t-meta" style="color:var(--fg)">Curators, Edition 01</h3>
-        <div class="p"><b>Sebastián Betancur-Montoya</b><span>An artist-centric ethos and decentred networks of trust</span></div>
-        <div class="p"><b>Mathieu Tremblin</b><span>The curator as someone who finds and supports informal creative activity in the city</span></div>
-        <div class="p"><b>Taylor Bythewood-Porter</b><span>Invisibility, structural, ancestral or poetic</span></div>
-        <h3 class="t-meta" style="color:var(--fg);margin-top:28px">Curators, Edition 02</h3>
-        <div class="p"><b>Chuman Zhang</b><span>Curator, Curaçao 2026</span></div>
-        <div class="p"><b>Jerry Guo</b><span>Curator, Curaçao 2026</span></div>
-        <div class="p"><b>Sebastián Betancur-Montoya</b><span>Curator, Curaçao 2026</span></div>
+        <h3 class="t-meta" style="color:var(--fg)">Curators</h3>
+        <a class="p" href="texts.html?t=betancur-montoya"><b>Sebastián Betancur-Montoya</b><span>Editions 01 and 02. An artist-centric ethos and decentred networks of trust</span></a>
+        <a class="p" href="texts.html?t=tremblin"><b>Mathieu Tremblin</b><span>Edition 01. Finding and supporting informal creative activity in the city</span></a>
+        <a class="p" href="texts.html?t=bythewood-porter"><b>Taylor Bythewood-Porter</b><span>Edition 01. Invisibility, structural, ancestral or poetic</span></a>
       </div>
       <div class="g">
-        <h3 class="t-meta" style="color:var(--fg)">Critics and respondents</h3>
-        <div class="p"><b>Shannon Jackson</b><span>Chair, Department of Art History, UC Berkeley</span></div>
-        <div class="p"><b>Gabriela Andrade Gorab</b><span>Curator, cultural producer and art writer</span></div>
-        <div class="p"><b>Harmen de Hoop</b><span>Artist, public space</span></div>
-        <div class="p"><b class="tbc">Advisory board</b><span>Proposed</span></div>
+        <h3 class="t-meta" style="color:var(--fg)">Advisory board</h3>
+        <a class="p" href="texts.html?t=de-hoop"><b>Harmen de Hoop</b><span>Artist. Critical response to Edition 01</span></a>
+        <div class="p"><b>Glazed Paradise</b><span>Workshop and roundtable, 18th Street Arts Center, Los Angeles, Edition 01</span></div>
+        <div class="p"><b>Avantia Damberg</b><span>Founder, SKOR Kòrsou. Partner and artist, Edition 02</span></div>
+        <a class="p" href="texts.html?t=jackson"><b>Shannon Jackson</b><span>Chair of History of Art, UC Berkeley. Essay for Edition 01</span></a>
+        <div class="p"><b>Gabriela Andrade Gorab</b><span>Curator and art writer. Critic, Edition 01</span></div>
       </div>
       <div class="g">
         <h3 class="t-meta" style="color:var(--fg)">Nōvo Collective</h3>
-        <div class="p"><b>Chuman Zhang</b><span>Executive Producer</span></div>
-        <div class="p"><b>Jerry Guo</b><span>Creative Director</span></div>
+        <div class="p"><b>Chuman Zhang</b><span>Executive Producer. Curator, Edition 02</span></div>
+        <div class="p"><b>Jerry Guo</b><span>Creative Director. Curator, Edition 02</span></div>
         <div class="p"><b>Rania Daghmoura</b><span>Assistant Producer</span></div>
+        <div class="p"><b>Sofía De la Parra</b><span>Design</span></div>
+        <a class="p" href="https://novocollective.org" target="_blank" rel="noopener"><b>novocollective.org ↗</b><span>The studio behind the project</span></a>
       </div>
     </div>
   </section>
@@ -95,8 +104,8 @@
   <div class="space-l"></div>
 </main>
 
-<script src="assets/data.js?v=23"></script>
-<script src="assets/site.js?v=23"></script>
+<script src="assets/data.js?v=24"></script>
+<script src="assets/site.js?v=24"></script>
 <script>
 header("About"); footer(); setAccent("signal");
 const A = [
