@@ -10,7 +10,7 @@
 */
 :root{
   --bg:#2f2f2d; --bg-2:#383835; --fg:#f1efe8; --dim:#a8a59c; --line:#454542; --line-2:#575652;
-  --note:#e9dfb4; --note-ink:#151515;
+  --note:#d6ff3a; --note-ink:#151515;
   --accent:#ff5a2e; --accent-ink:#111;
   --pad:clamp(14px,1.8vw,26px); --gap:clamp(10px,1.2vw,18px);
   --f:"Archivo",Helvetica,Arial,sans-serif; --serif:"Source Serif 4",Georgia,"Times New Roman",serif;

@@ -21,10 +21,10 @@ const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 /* the project's own colour (home page, footnotes). A draft-only picker in
    the corner tries the options; the choice is remembered in this browser. */
 const SIGNALS = {mint:"#9fe0c8", lilac:"#c8bfff", aluminium:"#c9ccc8", paper:"#e9dfb4", acid:"#d6ff3a", flamingo:"#ff6fcf", cyan:"#3fe3ff"};
-let signalName = "mint";
-try { const v = localStorage.getItem("uc-signal"); if (SIGNALS[v]) signalName = v; } catch (e) {}
+let signalName = "acid";
+try { const v = localStorage.getItem("uc-signal2"); if (SIGNALS[v]) signalName = v; } catch (e) {}
 function applySignal(name){
-  if (!SIGNALS[name]) name = "mint";
+  if (!SIGNALS[name]) name = "acid";
   signalName = name; PALETTE.signal = {bg:SIGNALS[name], ink:"#111"};
   document.documentElement.style.setProperty("--note", SIGNALS[name]);
   if (document.documentElement.dataset.accent === "signal") setAccent("signal");
@@ -97,7 +97,7 @@ function footer(){
   const pk = document.createElement("div");
   pk.className = "picker";
   pk.innerHTML = `<span>Colour</span>` + Object.entries(SIGNALS).map(([k, v]) => `<button type="button" data-k="${k}" title="${k}" aria-label="${k}" aria-pressed="${k === signalName}" style="background:${v}"></button>`).join("");
-  pk.onclick = e => { const b = e.target.closest("button[data-k]"); if (!b) return; applySignal(b.dataset.k); try { localStorage.setItem("uc-signal", b.dataset.k); } catch (er) {} pk.querySelectorAll("button[data-k]").forEach(x => x.setAttribute("aria-pressed", x === b)); };
+  pk.onclick = e => { const b = e.target.closest("button[data-k]"); if (!b) return; applySignal(b.dataset.k); try { localStorage.setItem("uc-signal2", b.dataset.k); } catch (er) {} pk.querySelectorAll("button[data-k]").forEach(x => x.setAttribute("aria-pressed", x === b)); };
   document.body.append(pk);
   /* home only: try the two hero layouts */
   if (document.querySelector(".poster")) {
