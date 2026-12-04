@@ -9,6 +9,10 @@ const hasPage = w => !!(w.feat && w.title && ((w.imgs && w.imgs.length) || w.thu
 /* featured works carry their own colour; every other work takes its edition's colour */
 const wcol = w => hasPage(w) ? w.color : EDITIONS[w.ed].color;
 const imgSrc = w => w.imgs && w.imgs.length ? "img/" + w.imgs[0] : (w.thumb || "");
+/* small local copy of each work's first image (img/th/<id>.jpg), for hovers, cards and pop-ups */
+const thumbSrc = w => "img/th/" + w.id + ".jpg";
+/* fetch every thumbnail once the page is idle, so hovers switch at once */
+function preloadThumbs(ws){ const go = () => ws.forEach(w => { const i = new Image(); i.decoding = "async"; i.src = thumbSrc(w); }); ("requestIdleCallback" in window) ? requestIdleCallback(go, {timeout:1500}) : setTimeout(go, 600); }
 const cat = w => w.id.replace("-", ".");
 const workURL = w => `work.html?w=${w.id}`;
 const qs = k => new URLSearchParams(location.search).get(k);
@@ -56,17 +60,35 @@ function footer(){
   f.innerHTML = `<div class="ft-band">
     <div class="grid ft-top">
       <p class="ft-say">It’s not vandalism<br>if it’s beautiful.</p>
+      <form class="ft-letter" data-ml-account="2000996" data-ml-form="205370453018019526" novalidate>
+        <p class="k">Newsletter</p>
+        <p class="ft-l-note">Letters on new editions, open calls and the artists, a few times a year.</p>
+        <div class="ft-l-field"><label class="vh" for="ft-email">Email address</label><input id="ft-email" type="email" name="email" autocomplete="email" required placeholder="Email address"><button type="submit">Subscribe →</button></div>
+        <p class="ft-l-msg" role="status" aria-live="polite"></p>
+      </form>
       <nav class="ft-nav"><a href="edition.html?e=01">Edition 01</a><a href="edition.html?e=02">Edition 02</a><a href="about.html">About</a><a href="texts.html">Texts</a><a href="support.html">Support</a></nav>
     </div>
     <div class="grid ft-cols">
       <div><p class="k">Record</p><p>${F.works} works · ${F.artists} artists<br>${F.cities} cities · ${F.countries} countries · ${F.continents} continents</p></div>
       <div><p class="k">Produced by</p><p>Nōvo Collective, Los Angeles<br><a href="https://novocollective.org" target="_blank" rel="noopener">novocollective.org ↗</a></p></div>
       <div><p class="k">Cite as</p><p>Nōvo Collective. <i>uncommissioned</i>, Editions 01–02, 2025–2026. uncommissioned.art</p></div>
-      <div><p class="k">Contact</p><p><a href="mailto:hi@novocollective.org">hi@novocollective.org</a><br>Every work enters the public domain on day thirty.</p></div>
+      <div><p class="k">Contact</p><p><a href="mailto:hi@novocollective.org">hi@novocollective.org</a><br><a href="https://www.instagram.com/novo.coll" target="_blank" rel="noopener">Instagram ↗</a> · <a href="https://www.youtube.com/@uncommissionedbynovo" target="_blank" rel="noopener">YouTube ↗</a></p></div>
     </div>
   </div>
   <div class="ft-tick" aria-label="Every site in the record"><div class="ft-row">${sites}${sites}</div></div>`;
   document.body.append(f);
+  /* newsletter: posts to Nōvo Collective's MailerLite list without leaving the page */
+  const lf = f.querySelector(".ft-letter"), lin = lf.querySelector("input"), lb = lf.querySelector("button"), lm = lf.querySelector(".ft-l-msg");
+  lf.addEventListener("submit", e => {
+    e.preventDefault();
+    if (!lin.value || !lin.checkValidity()) { lm.textContent = "Please enter a valid email."; return; }
+    const data = new FormData();
+    data.append("fields[email]", lin.value.trim()); data.append("ml-submit", "1"); data.append("anticsrf", "true");
+    lb.disabled = true; lm.textContent = "Sending…";
+    fetch(`https://assets.mailerlite.com/jsonp/${lf.dataset.mlAccount}/forms/${lf.dataset.mlForm}/subscribe`, {method:"POST", body:data})
+      .then(r => r.json()).then(j => { if (!j.success) throw 0; lf.classList.add("done"); lm.textContent = "Thank you. Please check your inbox to confirm."; })
+      .catch(() => { lm.textContent = "Something went wrong. Please try again."; lb.disabled = false; });
+  });
   const d = document.createElement("button");
   d.className = "draft"; d.type = "button";
   d.textContent = "Draft: dashed red = to confirm. Click to hide.";
@@ -161,7 +183,7 @@ function openWin(w, x, y, title){
   const loc = w.site && w.place && !w.place.startsWith(w.site) ? `${w.site}, ${w.place}` : (w.place || w.site);
   el.innerHTML = `<div class="bar"><span>Cat. ${cat(w)} · Edition ${w.ed}</span><button class="x" type="button" aria-label="Close">×</button></div>
     <div class="bd">
-      ${imgSrc(w) ? `<img src="${imgSrc(w)}" alt="">` : ""}
+      <img src="${thumbSrc(w)}" alt="">
       <h4>${esc(w.title)}</h4>
       <p>${esc(w.artist)}${w.sub ? ` <span style="opacity:.7">(${esc(w.sub)})</span>` : ""}</p>
       <dl>
@@ -191,7 +213,7 @@ function openList(ws, x, y, title){
 
 /* ——— index card: every work; those with a page say so ——— */
 function card(w){
-  const src = imgSrc(w);
+  const src = thumbSrc(w);
   return `<button type="button" class="ic${hasPage(w) ? " has" : ""}" data-id="${w.id}" style="${cvars(EDITIONS[w.ed].color)}">
     <span class="ic-top"><span>${cat(w)}</span><span>${hasPage(w) ? "Page →" : esc(w.ed === "02" ? w.site.split(",")[0].split(";")[0] : w.country)}</span></span>
     <span class="ic-img">${src ? `<img src="${src}" alt="" loading="lazy">` : ""}</span>
@@ -217,7 +239,7 @@ function blocks(items){
 
 /* ——— inline index item: words + a small image ——— */
 function inlineItem(w){
-  const src = imgSrc(w);
+  const src = thumbSrc(w);
   const img = src ? `<img class="thumb" src="${src}" alt="" loading="lazy">` : `<span class="thumb" style="${cvars(w.color)}"></span>`;
   return `<span class="it" data-id="${w.id}" style="--hc:${col(w.color).bg}"><i>${esc(w.title)}</i> ${img}<span class="by">${esc(w.artist)}</span></span>`;
 }

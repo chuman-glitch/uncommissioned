@@ -203,7 +203,18 @@ body.clean .tbc{outline:0}
 /* ——— footer ——— */
 .ft{overflow:hidden}
 .ft-band{background:var(--note);color:var(--note-ink);padding:clamp(18px,2.2vw,30px) var(--pad) 12px}
-.ft-say{grid-column:1/8;font-family:var(--serif);font-style:italic;font-size:clamp(28px,3.2vw,50px);line-height:1;letter-spacing:-.015em}
+.ft-say{grid-column:1/6;font-family:var(--serif);font-style:italic;font-size:clamp(28px,3.2vw,50px);line-height:1;letter-spacing:-.015em}
+.ft-letter{grid-column:6/9;align-self:end}
+.ft-letter .k{font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;opacity:.6;margin-bottom:4px}
+.ft-l-note{font-size:12.5px;line-height:1.4;margin-bottom:8px;max-width:34ch}
+.ft-l-field{display:flex;border-bottom:1px solid currentColor}
+.ft-l-field input{flex:1;min-width:0;background:transparent;border:0;color:inherit;font:inherit;font-size:14px;padding:6px 0 5px;outline:none}
+.ft-l-field input::placeholder{color:inherit;opacity:.55}
+.ft-l-field button{background:none;border:0;color:inherit;font:inherit;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;cursor:pointer;padding:0 0 0 12px}
+.ft-l-field button:hover{opacity:.7}
+.ft-l-msg{font-size:12px;min-height:1.4em;margin-top:5px}
+.ft-letter.done .ft-l-field{display:none}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .ft-nav{grid-column:9/-1;align-self:end;display:flex;flex-direction:column;border-top:1px solid currentColor}
 .ft-nav a{display:flex;justify-content:space-between;padding:3px 0 4px;border-bottom:1px solid currentColor;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;transition:padding .2s}
 .ft-nav a::after{content:"→";opacity:0;transition:opacity .2s}
@@ -221,7 +232,7 @@ body.clean .tbc{outline:0}
 .ft-row b{font-weight:600;color:var(--fg);margin-right:4px}
 @keyframes tick{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.ft-row{animation:none}}
-@media (max-width:860px){.ft-say,.ft-nav{grid-column:1/-1}.ft-nav{margin-top:28px}.ft-cols > div{grid-column:span 6}}
+@media (max-width:860px){.ft-say,.ft-nav,.ft-letter{grid-column:1/-1}.ft-letter{margin-top:24px}.ft-nav{margin-top:28px}.ft-cols > div{grid-column:span 6}}
 @media (max-width:520px){.ft-cols > div{grid-column:1/-1}}
 
 /* ——— index cards (works without their own page) ——— */

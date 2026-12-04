@@ -10,54 +10,218 @@
 <title>Texts · uncommissioned</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,300..900;1,62..125,300..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=22">
+<link rel="stylesheet" href="assets/style.css?v=23">
 <style>
-.top{padding-top:clamp(56px,9vw,140px)}
-.top h1{grid-column:1/-1}
-.q{grid-column:1/11;font-family:var(--serif);font-size:clamp(28px,3.4vw,54px);line-height:1.12;letter-spacing:-.01em;font-weight:400}
-.q-by{grid-column:1/-1;margin-top:20px}
+/* —— hero: editorial, title left, a loose stack of images right —— */
+.hero{padding-top:clamp(40px,6vw,96px);align-items:end}
+.hero-t{grid-column:1/6;align-self:start}
+.hero-t h1{font-weight:800;font-variation-settings:"wdth" 62;font-stretch:62%;text-transform:uppercase;font-size:clamp(72px,10vw,176px);line-height:.82;letter-spacing:-.01em}
+.hero-t p{font-family:var(--serif);font-size:clamp(17px,1.3vw,20px);line-height:1.45;max-width:36ch;margin-top:28px}
+.hero-t .t-meta{margin-top:18px}
+.stack{grid-column:6/-1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:auto auto;column-gap:var(--gap);row-gap:var(--gap);align-items:end}
+.stack a{display:block;position:relative;overflow:hidden;background:#222}
+.stack img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease,opacity .3s}
+.stack a:hover img{transform:scale(1.03)}
+.stack figcaption{font-size:11px;line-height:1.35;color:var(--dim);margin-top:6px}
+.stack figure:nth-child(1){grid-column:1/5;grid-row:1/3}
+.stack figure:nth-child(1) a{aspect-ratio:4/5}
+.stack figure:nth-child(2){grid-column:5/-1;grid-row:1;align-self:start;margin-top:clamp(0px,3vw,48px)}
+.stack figure:nth-child(2) a{aspect-ratio:1}
+.stack figure:nth-child(3){grid-column:5/-1;grid-row:2}
+.stack figure:nth-child(3) a{aspect-ratio:3/2}
+
+/* —— lead essay —— */
+.lead{border-top:1px solid var(--fg);padding-top:12px;align-items:start}
+.lead .k{grid-column:1/4}
+.lead blockquote{grid-column:4/11;font-family:var(--serif);font-size:clamp(22px,2.1vw,34px);line-height:1.22;letter-spacing:-.01em}
+.lead blockquote a:hover{color:var(--note)}
+.lead .by{grid-column:4/-1;margin-top:16px}
+.lead .by a{color:var(--fg);border-bottom:1px solid var(--note)}
+
+/* —— filters —— */
+.bar{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);row-gap:10px;align-items:center;padding-bottom:14px}
+.bar .chips{grid-column:1/9}
+.bar .chips + .chips{grid-column:1/9}
+.bar .find{grid-column:9/-1;grid-row:1/3;align-self:end;display:flex;border-bottom:1px solid var(--line-2)}
+.bar .find input{flex:1;min-width:0;background:transparent;border:0;color:var(--fg);font:inherit;font-size:14px;padding:6px 0;outline:none}
+.bar .find input::placeholder{color:var(--dim)}
+.bar .find:focus-within{border-color:var(--note)}
+.chips .lab{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--dim);align-self:center;margin-right:6px;min-width:58px}
+.chips button .n{opacity:.5;margin-left:4px}
+.count{padding:0 var(--pad) 8px}
+
+/* —— list —— */
 .list{border-top:1px solid var(--fg)}
-.row{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);padding:18px var(--pad) 22px;border-bottom:1px solid var(--line-2);transition:background .2s,color .2s;align-items:baseline}
+.row{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);padding:12px var(--pad) 13px;border-bottom:1px solid var(--line-2);align-items:baseline;transition:background .15s,color .15s}
 .row:hover{background:var(--note);color:var(--note-ink)}
-.row:hover .t-meta{color:inherit}
-.row .o{grid-column:1/3;font-weight:500}
-.row .h{grid-column:3/9;font-family:var(--serif);font-size:clamp(19px,1.6vw,25px);line-height:1.22}
-.row .by{grid-column:9/11}
+.row:hover .t-meta,.row:hover .tag{color:inherit;border-color:currentColor}
+.row .tag{grid-column:1/3;justify-self:start;font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--dim)}
+.row .tag i{font-style:normal;display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--c);margin-right:7px;vertical-align:1px}
+.row .h{grid-column:3/8;font-family:var(--serif);font-size:clamp(16px,1.2vw,18.5px);line-height:1.3}
+.row .h small{display:block;font-family:var(--f);font-size:12px;color:var(--dim);margin-top:2px}
+.row:hover .h small{color:inherit}
+.row .by{grid-column:8/11;font-size:13.5px}
 .row .d{grid-column:11/-1;text-align:right}
-@media (max-width:860px){.q{grid-column:1/-1}.row .o{grid-column:1/7}.row .d{grid-column:7/-1}.row .h{grid-column:1/-1;grid-row:2;margin-top:8px}.row .by{grid-column:1/-1;grid-row:3;margin-top:6px}}
+.row.off{display:none}
+.empty{padding:28px var(--pad);font-family:var(--serif);color:var(--dim)}
+
+/* —— reader —— */
+.rd-top{padding-top:clamp(40px,5vw,80px)}
+.rd-top .back{grid-column:1/-1;margin-bottom:clamp(28px,4vw,56px)}
+.rd-top .back a:hover{color:var(--note)}
+.rd-top .kind{grid-column:1/3;padding-top:10px}
+.rd-top h1{grid-column:3/11;font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.4vw,72px);line-height:1.02;letter-spacing:-.02em}
+.rd-top .who{grid-column:3/-1;margin-top:18px;font-size:14px}
+.rd-top .who b{font-weight:500}
+.rd-img{grid-column:3/11;margin-top:clamp(28px,3.5vw,52px)}
+.rd-img img{width:100%;max-height:72vh;object-fit:cover}
+.rd-img figcaption{margin-top:6px}
+.rd-body{grid-column:3/9;font-family:var(--serif);font-size:clamp(17px,1.2vw,18.5px);line-height:1.62}
+.rd-body p+p{margin-top:1em}
+.rd-body h3{font-family:var(--f);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin:2.2em 0 .6em;color:var(--fg)}
+.rd-body h3:first-child{margin-top:0}
+.rd-body > p:first-child::first-letter{float:left;font-size:3.4em;line-height:.82;padding:.06em .08em 0 0;color:var(--note)}
+.rd-side{grid-column:10/-1;align-self:start;position:sticky;top:80px}
+.rd-side .t-meta{margin-bottom:6px}
+.rd-side p{font-size:13px;line-height:1.5;color:var(--dim)}
+.rd-side p+p{margin-top:.7em}
+.rd-next{border-top:1px solid var(--fg)}
+.rd-next a{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);padding:14px var(--pad) 18px;align-items:baseline;transition:background .15s,color .15s}
+.rd-next a:hover{background:var(--note);color:var(--note-ink)}
+.rd-next a:hover .t-meta{color:inherit}
+.rd-next .t-meta{grid-column:1/3}
+.rd-next .h{grid-column:3/10;font-family:var(--serif);font-size:clamp(20px,1.8vw,28px);line-height:1.15}
+.rd-next .by{grid-column:10/-1;text-align:right;font-size:13.5px}
+
+@media (max-width:860px){
+  .hero-t,.stack,.lead .k,.lead blockquote,.lead .by,.bar .chips,.bar .chips + .chips,.bar .find{grid-column:1/-1;grid-row:auto}
+  .stack{margin-top:40px}
+  .lead blockquote{margin-top:10px}
+  .bar .find{margin-top:6px}
+  .row .tag{grid-column:1/7}.row .d{grid-column:7/-1}.row .h{grid-column:1/-1;grid-row:2;margin-top:6px}.row .by{grid-column:1/-1;grid-row:3;margin-top:4px}
+  .rd-top .kind,.rd-top h1,.rd-top .who,.rd-img,.rd-body,.rd-side{grid-column:1/-1}
+  .rd-top h1{margin-top:8px}
+  .rd-side{position:static;margin-top:44px;border-top:1px solid var(--line-2);padding-top:12px}
+  .rd-next .t-meta,.rd-next .h,.rd-next .by{grid-column:1/-1;text-align:left}
+}
 </style>
 </head>
 <body>
-<main>
-  <section class="top pg grid"><h1 class="t-1">Texts</h1></section>
-  <div class="space-l"></div>
-  <section class="pg grid">
-    <p class="q">“Reimagining how art enters public space and how communities encounter it outside the walls of galleries or institutions.”</p>
-    <p class="q-by t-meta">Grace Ebert, Colossal, October 2025</p>
-  </section>
-  <div class="space-l"></div>
-  <section>
-    <div class="pg grid" style="margin-bottom:18px;align-items:end">
-      <h2 class="t-2" style="grid-column:1/8">Criticism and press</h2>
-      <div class="fn" style="grid-column:9/-1;justify-self:end"><b>Note</b>Essays and critical responses commissioned for each edition will be published here in full. <span class="tbc">Proposed: one essay per edition.</span></div>
-    </div>
-    <div class="list" id="list"></div>
-  </section>
-  <div class="space-m"></div>
-  <p class="pg t-meta">Also in: Africa.com, Africa Art News, Shoutout LA. Press enquiries: <a class="ln" href="mailto:chuman@novocollective.org">chuman@novocollective.org</a></p>
-  <div class="space-l"></div>
-</main>
-<script src="assets/data.js?v=22"></script>
-<script src="assets/site.js?v=22"></script>
+<main id="main"></main>
+<script src="assets/data.js?v=23"></script>
+<script src="assets/essays.js?v=23"></script>
+<script src="assets/site.js?v=23"></script>
 <script>
-header("Texts"); footer(); setAccent("signal");
-document.getElementById("list").innerHTML = TEXTS.map(x => `
-  <a class="row" href="${x.url}" target="_blank" rel="noopener" style="${cvars(x.color)}">
-    <span class="o">${esc(x.outlet)}</span>
-    <span class="h">${esc(x.title)} ↗</span>
-    <span class="by t-meta">${x.kind ? x.kind + "<br>" : ""}${esc(x.by)}</span>
-    <span class="d t-meta">Ed. ${x.ed} · ${x.date}</span>
-  </a>`).join("");
+header("Texts"); setAccent("signal");
+const W = id => WORKS.find(w => w.id === id);
+const main = document.getElementById("main");
+const KIND_COL = {Essay:"signal", Curatorial:"bone", Criticism:"lime", Review:"violet", Press:"sky", Interview:"pink"};
+/* one list: essays held here first, then everything published elsewhere */
+const ALL = [
+  ...ESSAYS.map(e => ({id:e.id, kind:e.kind.startsWith("Curatorial") ? "Curatorial" : e.kind === "Critical response" ? "Criticism" : e.kind, label:e.kind, title:e.title, by:e.by, outlet:"uncommissioned", ed:e.ed, date:e.date, url:`texts.html?t=${e.id}`, here:true, words:e.paras.map(p => typeof p === "string" ? p : p.h).join(" ")})),
+  ...TEXTS.map(x => ({...x, label:x.kind, here:false, words:""}))
+];
+const essay = ESSAYS.find(e => e.id === qs("t"));
+
+if (essay) reader(essay); else index();
+footer();
+
+function index(){
+  const pick = ["jackson", "betancur-montoya", "de-hoop"].map(id => ESSAYS.find(e => e.id === id));
+  const kinds = ["Essay", "Curatorial", "Criticism", "Review", "Press", "Interview"].filter(k => ALL.some(x => x.kind === k));
+  const n = k => ALL.filter(x => x.kind === k).length;
+  main.innerHTML = `
+  <section class="hero pg grid">
+    <div class="hero-t">
+      <h1>Texts</h1>
+      <p>Essays, curatorial statements, criticism and press on <i>uncommissioned</i>. Writing commissioned for the project is published here in full; everything else links to where it first appeared.</p>
+      <p class="t-meta">${ALL.length} texts · ${ESSAYS.length} in full on this site · updated as new writing appears</p>
+    </div>
+    <div class="stack">${pick.map(e => { const w = W(e.w); return `<figure><a href="texts.html?t=${e.id}"><img src="${imgSrc(w)}" alt="${esc(w.artist)}, ${esc(w.title)}"></a><figcaption>${esc(w.artist)}, <i>${esc(w.title)}</i>. With “${esc(e.title)}”, ${esc(e.by)}</figcaption></figure>`; }).join("")}</div>
+  </section>
+
+  <div class="space-xl"></div>
+
+  <section class="lead pg grid">
+    <p class="k t-meta">Lead essay · Edition 01</p>
+    <blockquote><a href="texts.html?t=jackson">“The exquisite power of the un in uncommissioned lies precisely in the unexpected, in the subtlety of the invitation that you didn’t know was coming.”</a></blockquote>
+    <p class="by t-meta">Shannon Jackson, Chair of History of Art, UC Berkeley. <a href="texts.html?t=jackson">Read “un-commissioned” →</a></p>
+  </section>
+
+  <div class="space-xl"></div>
+
+  <section>
+    <div class="pg"><h2 class="t-2" style="margin-bottom:16px">All writing</h2>
+      <div class="bar">
+        <div class="chips" id="f-kind"><span class="lab">Type</span><button type="button" data-v="" aria-pressed="true">All<span class="n">${ALL.length}</span></button>${kinds.map(k => `<button type="button" data-v="${k}" aria-pressed="false"><span class="sw" style="background:${col(KIND_COL[k]).bg}"></span>${k}<span class="n">${n(k)}</span></button>`).join("")}</div>
+        <div class="chips" id="f-ed"><span class="lab">Edition</span><button type="button" data-v="" aria-pressed="true">Both</button><button type="button" data-v="01" aria-pressed="false">01 · ${esc(EDITIONS["01"].title)}</button><button type="button" data-v="02" aria-pressed="false">02 · ${esc(EDITIONS["02"].title)}</button></div>
+        <label class="find"><span class="vh">Search texts</span><input id="q" type="search" placeholder="Search by artist, author, outlet or word" autocomplete="off"></label>
+      </div>
+    </div>
+    <p class="count t-meta" id="count"></p>
+    <div class="list" id="list">${ALL.map((x, i) => `
+      <a class="row" data-i="${i}" href="${x.url}" ${x.here ? "" : 'target="_blank" rel="noopener"'} style="--c:${col(KIND_COL[x.kind]).bg}">
+        <span class="tag"><i></i>${esc(x.label)}</span>
+        <span class="h">${esc(x.title)}${x.here ? "" : " ↗"}<small>${esc(x.here ? "In full on this site" : x.outlet)}</small></span>
+        <span class="by">${esc(x.by)}</span>
+        <span class="d t-meta">Ed. ${x.ed} · ${x.date}</span>
+      </a>`).join("")}
+    </div>
+    <p class="empty" id="empty" hidden>Nothing matches. Try another word or clear the filters.</p>
+  </section>
+
+  <div class="space-m"></div>
+  <p class="pg t-meta">Writing on the project that is missing here? Press and enquiries: <a class="ln" href="mailto:chuman@novocollective.org">chuman@novocollective.org</a></p>
+  <div class="space-l"></div>`;
+
+  const sel = {kind:"", ed:""}, q = document.getElementById("q");
+  const norm = s => String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  const apply = () => {
+    const words = norm(q.value).split(/\s+/).filter(Boolean);
+    let shown = 0;
+    document.querySelectorAll("#list .row").forEach(r => {
+      const x = ALL[r.dataset.i];
+      const hay = norm([x.title, x.by, x.outlet, x.label, x.artist || "", x.words].join(" "));
+      const ok = (!sel.kind || x.kind === sel.kind) && (!sel.ed || x.ed === sel.ed) && words.every(w => hay.includes(w));
+      r.classList.toggle("off", !ok); if (ok) shown++;
+    });
+    document.getElementById("count").textContent = `Showing ${shown} of ${ALL.length}`;
+    document.getElementById("empty").hidden = shown > 0;
+  };
+  [["f-kind", "kind"], ["f-ed", "ed"]].forEach(([id, k]) => {
+    const el = document.getElementById(id);
+    el.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; sel[k] = b.dataset.v; el.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); apply(); });
+  });
+  q.addEventListener("input", apply);
+  apply();
+}
+
+function reader(e){
+  const w = W(e.w);
+  const i = ESSAYS.indexOf(e), nx = ESSAYS[(i + 1) % ESSAYS.length];
+  document.title = `${e.title}, ${e.by} · uncommissioned`;
+  main.innerHTML = `
+  <article>
+    <header class="rd-top pg grid">
+      <p class="back t-meta"><a href="texts.html">← All texts</a></p>
+      <p class="kind t-meta">${esc(e.kind)}<br>Edition ${e.ed} · ${e.date}</p>
+      <h1>${esc(e.title)}</h1>
+      <p class="who"><b>${esc(e.by)}</b> · <span class="dim">${esc(e.role)}</span></p>
+      <figure class="rd-img"><a href="${workURL(w)}"><img src="${imgSrc(w)}" alt="${esc(w.artist)}, ${esc(w.title)}"></a><figcaption class="t-meta">${esc(w.artist)}, <i>${esc(w.title)}</i>, ${w.year}. ${esc(w.place)}</figcaption></figure>
+    </header>
+    <div class="space-l"></div>
+    <section class="pg grid">
+      <div class="rd-body">${e.paras.map(p => typeof p === "string" ? `<p>${esc(p)}</p>` : `<h3>${esc(p.h)}</h3>`).join("")}</div>
+      <aside class="rd-side">
+        <p class="t-meta">About the author</p>
+        ${e.about.map(p => `<p>${esc(p)}</p>`).join("")}
+      </aside>
+    </section>
+  </article>
+  <div class="space-xl"></div>
+  <nav class="rd-next"><a href="texts.html?t=${nx.id}"><span class="t-meta">Next text →</span><span class="h">${esc(nx.title)}</span><span class="by">${esc(nx.by)}</span></a></nav>
+  <div class="space-l"></div>`;
+}
 </script>
 </body>
 </html>

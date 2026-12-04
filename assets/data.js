@@ -36,7 +36,16 @@ const EDITIONS = {
       "Each of the three curators set out an area of inquiry and invited artists to answer it in their own city. Works were installed before the first day, without an unveiling and without announced locations. Images were released online, and audiences who found a work in the street added it to the public atlas.",
       "On day thirty each work passed into the public domain. Any sale or patronage went entirely to the artist."
     ],
-    people:[["Curators","Sebastián Betancur-Montoya, Mathieu Tremblin, Taylor Bythewood-Porter"],["Programme","Launch, Mexico City, 4 Oct. Glazed Paradise workshop and roundtable, 18th Street Arts Center, Los Angeles, 22 Oct"]],
+    people:[["Curators","Sebastián Betancur-Montoya, Mathieu Tremblin, Taylor Bythewood-Porter"],["Programme","4 Oct, opening reception, Third Born, Mexico City. 22 Oct, workshop with Glazed Paradise, 18th Street Arts Center, Los Angeles"]],
+    trailer:{id:"8dT9eE5OZG4", h:"Official trailer", s:"uncommissioned, Edition 01, 2025"},
+    voices:{
+      lead:{q:"The exquisite power of the un in uncommissioned lies precisely in the unexpected, in the subtlety of the invitation that you didn’t know was coming. This is the power of art that you don’t attend but that you stumble upon.", by:"Shannon Jackson", role:"Chair, History of Art, UC Berkeley", href:"texts.html?t=jackson"},
+      curators:[
+        {q:"By challenging the practices and hierarchies of the stagnant commissioning models, and instead, operating from an artist-centric ethos and through decentered networks of trust, I’ve found in uncommissioned a subversive yet tender model to imagine and make different manifestations of public art possible.", by:"Sebastián Betancur-Montoya", href:"texts.html?t=betancur-montoya"},
+        {q:"The responsibility of an urban curator is to identify and consider existing informal creative dynamics, and then to encourage and support those driven by people who wish to enrich and contribute to the social history of the city.", by:"Mathieu Tremblin", href:"texts.html?t=tremblin"},
+        {q:"What emerges is not just a counter-monument, but a tender call to notice what has always been there.", by:"Taylor Bythewood-Porter", href:"texts.html?t=bythewood-porter"}
+      ]
+    },
     notes:[["The works are grouped by eight “invisible threads”, from Soft Resistance to Informal Memorials. The Thread filter in the index below sorts by them.","lede"],["Counted from the mapped works. The 2025 announcement spoke of 41 cities; some artists worked across more than one site.","Cities"]],
     map:"world"
   },
@@ -45,12 +54,13 @@ const EDITIONS = {
     title:"Curaçao",
     sub:"An Island Laboratory of Speculative Futures",
     when:"August 2026", where:"Curaçao and Klein Curaçao",
-    lede:"The second edition gathered the project onto a single island. It began as a sailing expedition and continued as a residency. Seven artists made eight works in caves, bays, a former plantation house and an offshore lighthouse.",
+    lede:"The Curaçao edition of uncommissioned moves beyond the traditional artist residency to become a mobile research laboratory, built on collective research, place-based inquiry and interdisciplinary exchange.",
     body:[
-      "Where the first edition was spread thin across the globe, Curaçao asked what happens when the same protocol is concentrated on one island: one coastline, one set of materials, one history of extraction and exchange.",
-      "Most of the works were built from what the island already holds: unfired clay, cactus spines, sea stones, egg shell, banana and palm fibre. Several were made to return to the ground."
+      "This format lets artworks emerge from lived experience rather than fixed proposals, and brings the community together.",
+      "Curaçao is the second chapter of an evolving project. Each edition brings artists into conversation with a different geography, so that new work can emerge through research, lived experience and exchange. Together, these projects form an evolving archive of how artistic practice responds to place and a changing world."
     ],
-    people:[["Curators","Chuman Zhang, Jerry Guo, Sebastián Betancur-Montoya"],["Partner","Initiated by Nōvo Collective, in partnership with SKOR Kòrsou"],["Funders","Mondriaan Fund, Caribbean Culture Fund, CCG, The Netherland-America Foundation"],["Film","uncommissioned: Curaçao, documentary. Trailer, 4:18"]],
+    people:[["Curators","Chuman Zhang, Jerry Guo, Sebastián Betancur-Montoya"],["Partner","SKOR Kòrsou"],["Funders","Mondriaan Fund, Caribbean Culture Fund, Cultuurfonds Caribisch Gebied, The Netherland-America Foundation"]],
+    trailer:{id:"EnGrWDzd6rc", h:"Documentary trailer", s:"The full documentary will be released in January 2027."},
     notes:[["The breeze bricks used in Najendra Caldera’s performance were made by Future Organisms during the residency, so two works share one material.","Works"],["Klein Curaçao is uninhabited. Avantia Damberg’s work was installed at its derelict lighthouse.","Islands"]],
     map:"curacao"
   }
@@ -145,15 +155,19 @@ const WORKS = [
 ];
 
 const TEXTS = [
-  {outlet:"Artnet News",title:"Inside Cannupa Hanska Luger’s Cave of Clay and Sound",by:"",ed:"02",date:"Oct 2026",url:"https://news.artnet.com/art-world/cannupa-hanska-luger-curacao-uncommissioned-2818058",color:"bone",work:"02-01"},
-  {outlet:"Elephant",title:"“A Story Without Stakes Stands to Bore”: uncommissioned in Curaçao",by:"Vittoria Benzine",ed:"02",date:"Oct 2026",url:"https://elephant.art/a-story-without-stakes-stands-to-bore-uncommissioned-in-curacao/",color:"violet"},
-  {outlet:"Designboom",title:"Nomad Studio’s charred juniper ring marks the scar of a wildfire in northern Spain",by:"",ed:"01",date:"Dec 2025",url:"https://www.designboom.com/architecture/nomad-studio-charred-juniper-ring-scar-wildfire-northern-spain-12-29-2025/",color:"stone",artist:"Nomad Studio"},
-  {outlet:"Opinion 51",title:"On how uncommissioned redefines the role of art",by:"Gabriela Andrade Gorab",kind:"Essay",ed:"01",date:"Oct 2025",url:"https://www.opinion51.com/gabriela-gorab-2510-era-arte/",color:"lime"},
-  {outlet:"Colossal",title:"This October, a Global Public Art Project Turns 35 Cities into Playgrounds",by:"Grace Ebert",ed:"01",date:"Oct 2025",url:"https://www.thisiscolossal.com/2025/10/novo-collective-uncommissioned/",color:"vermilion",
+  /* kind: Essay, Curatorial, Criticism, Review, Press, Interview. Essays held on this site are in essays.js and listed from there. */
+  {outlet:"Artnet News",kind:"Press",title:"Inside Cannupa Hanska Luger’s Cave of Clay and Sound",by:"",ed:"02",date:"Oct 2026",url:"https://news.artnet.com/art-world/cannupa-hanska-luger-curacao-uncommissioned-2818058",color:"bone",work:"02-01"},
+  {outlet:"Elephant",kind:"Review",title:"“A Story Without Stakes Stands to Bore”: uncommissioned in Curaçao",by:"Vittoria Benzine",ed:"02",date:"Oct 2026",url:"https://elephant.art/a-story-without-stakes-stands-to-bore-uncommissioned-in-curacao/",color:"violet"},
+  {outlet:"Designboom",kind:"Press",title:"Nomad Studio’s charred juniper ring marks the scar of a wildfire in northern Spain",by:"",ed:"01",date:"Dec 2025",url:"https://www.designboom.com/architecture/nomad-studio-charred-juniper-ring-scar-wildfire-northern-spain-12-29-2025/",color:"green",artist:"Nomad Studio"},
+  {outlet:"Opinion 51",kind:"Criticism",title:"On how uncommissioned redefines the role of art",by:"Gabriela Andrade Gorab",ed:"01",date:"Oct 2025",url:"https://www.opinion51.com/gabriela-gorab-2510-era-arte/",color:"lime"},
+  {outlet:"Colossal",kind:"Press",title:"This October, a Global Public Art Project Turns 35 Cities into Playgrounds",by:"Grace Ebert",ed:"01",date:"Oct 2025",url:"https://www.thisiscolossal.com/2025/10/novo-collective-uncommissioned/",color:"vermilion",
    quote:"Reimagining how art enters public space and how communities encounter it outside the walls of galleries or institutions."},
-  {outlet:"Brooklyn Street Art",title:"Leon Reid’s “Of a Free Will”",by:"",ed:"01",date:"Oct 2025",url:"https://www.brooklynstreetart.com/2025/10/09/leon-reid-of-a-free-will/",color:"pink",artist:"Leon Reid IV"},
-  {outlet:"Milenio",title:"Nōvo Collective brings a global public art movement to Mexico",by:"",ed:"01",date:"Oct 2025",url:"https://amp.milenio.com/cultura/vo-collective-trae-mexico-movimiento-global-arte-publico",color:"sky"},
-  {outlet:"GameScenes",title:"Catherine Sarah Young’s Deep Sea Mining Claw Machine",by:"",ed:"01",date:"2025",url:"https://www.gamescenes.org/even-catherine-sarah-young-deep-sea-mining-claw-machine/",color:"green",artist:"Catherine Sarah Young"},
+  {outlet:"Brooklyn Street Art",kind:"Press",title:"Leon Reid’s “Of a Free Will”",by:"",ed:"01",date:"Oct 2025",url:"https://www.brooklynstreetart.com/2025/10/09/leon-reid-of-a-free-will/",color:"pink",artist:"Leon Reid IV"},
+  {outlet:"Milenio",kind:"Press",title:"Nōvo Collective brings a global public art movement to Mexico",by:"",ed:"01",date:"Oct 2025",url:"https://amp.milenio.com/cultura/vo-collective-trae-mexico-movimiento-global-arte-publico",color:"sky"},
+  {outlet:"GameScenes",kind:"Press",title:"Catherine Sarah Young’s Deep Sea Mining Claw Machine",by:"",ed:"01",date:"2025",url:"https://www.gamescenes.org/even-catherine-sarah-young-deep-sea-mining-claw-machine/",color:"green",artist:"Catherine Sarah Young"},
+  {outlet:"Africa.com",kind:"Press",title:"Art Unleashed: a global project turns city streets into a playful canvas",by:"",ed:"01",date:"2025",url:"https://africa.com/art-unleashed-a-global-project-turns-city-streets-into-playful-canvas/",color:"oxblood"},
+  {outlet:"Africa Art News",kind:"Press",title:"Street art as gallery",by:"",ed:"01",date:"2025",url:"https://africaartnews.com/street-art-as-gallery/",color:"stone"},
+  {outlet:"Shoutout LA",kind:"Interview",title:"Meet Jerry Guo and Chuman Zhang, co-founders of Nōvo Collective",by:"",ed:"01",date:"2025",url:"https://shoutoutla.com/meet-jerry-guo-chuman-zhang-artist-collective-co-founders/",color:"sky"},
 ];
 /* link texts to works by artist (Edition 01 ids are generated alphabetically) */
 TEXTS.forEach(x => { if (x.artist && !x.work){ const w = WORKS.find(w => w.ed === "01" && w.artist.startsWith(x.artist.split(" ")[0])); if (w) x.work = w.id; } });
@@ -164,7 +178,7 @@ const IMG_CREDITS = {"e2-": "Photo: Max van Aalst / WAVE7 Creatives"};
 
 const SUPPORTERS = [
   {ed:"02", title:"Edition 02, Curaçao, 2026", rows:[
-    ["Funded by", ["Mondriaan Fund", "Caribbean Culture Fund", "CCG", "The Netherland-America Foundation"]],
+    ["Funded by", ["Mondriaan Fund", "Caribbean Culture Fund", "Cultuurfonds Caribisch Gebied", "The Netherland-America Foundation"]],
     ["In partnership with", ["SKOR Kòrsou"]],
     ["Community partners", ["Farm to Table", "Bed & Bike", "Astro Clay Shop"]]
   ]},

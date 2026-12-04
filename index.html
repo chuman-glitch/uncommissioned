@@ -11,7 +11,7 @@
 <meta name="description" content="uncommissioned is an international exhibition of public art made without permission. Produced by Nōvo Collective since 2025.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,300..900;1,62..125,300..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=22">
+<link rel="stylesheet" href="assets/style.css?v=23">
 <style>
 /* hero: a poster in one colour */
 .poster{--gw:min(330px,calc((100vw - 2 * var(--pad)) / 6.75));background:var(--accent);color:#141414;min-height:calc(100svh - 34px);padding:clamp(20px,3vw,40px) var(--pad) 12px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:1fr auto;column-gap:var(--gap);overflow:hidden}
@@ -133,7 +133,7 @@ body[data-hero="a"] .poster .say{align-self:end;grid-column:9/-1}
     <div class="notes">
       <div class="fn" data-n="1"><b>1</b>Across two editions. Cannupa Hanska Luger is the only artist to have taken part in both.</div>
       <div class="fn" data-n="2"><b>2</b>Counted from the mapped works. Brooklyn is counted as part of New York.</div>
-      <div class="fn" data-n="3"><b>3</b>No work in the project has been commissioned, permitted or approved in advance. That is the condition of taking part.</div>
+      <div class="fn" data-n="3"><b>3</b>Every city, cave, bay and street corner a work has reached so far. The list grows with each edition.</div>
     </div>
   </section>
 
@@ -180,15 +180,15 @@ body[data-hero="a"] .poster .say{align-self:end;grid-column:9/-1}
   <div class="space-l"></div>
 </main>
 
-<script src="assets/data.js?v=22"></script>
-<script src="assets/site.js?v=22"></script>
+<script src="assets/data.js?v=23"></script>
+<script src="assets/site.js?v=23"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
 <script>
 /* figures, counted from the catalogue */
 const F = figures();
 document.getElementById("figs").innerHTML = [
-  [F.artists + fm(1), "Artists"], [F.cities + fm(2), "Cities"], [F.countries, "Countries"], [F.continents, "Continents"], ["0" + fm(3), "Permits requested"]
+  [F.artists + fm(1), "Artists"], [F.cities + fm(2), "Cities"], [F.countries, "Countries"], [F.continents, "Continents"], [new Set(WORKS.map(w => w.ed === "02" ? w.site.split(",")[0].split(";")[0] : w.city.split(",")[0])).size + fm(3), "Places touched, and counting"]
 ].map(f => `<div class="f"><span class="t-display">${f[0]}</span><div class="t-meta">${f[1]}</div></div>`).join("");
 
 header(""); footer(); setAccent("signal");
@@ -232,8 +232,9 @@ more.onclick = () => {
   if (!open) clip.scrollIntoView({behavior: reduced ? "auto" : "smooth", block: "start"});
 };
 const ixPv = Object.assign(document.createElement("img"), {className:"ix-pv", alt:""});
+preloadThumbs(WORKS);
 document.body.append(ixPv);
-ix.addEventListener("mouseover", e => { const a = e.target.closest(".ix-w"); if (!a) return; const w = WORKS.find(x => x.id === a.dataset.id); const src = imgSrc(w); if (src) { ixPv.src = src; ixPv.classList.add("on"); } });
+ix.addEventListener("mouseover", e => { const a = e.target.closest(".ix-w"); if (!a) return; const w = WORKS.find(x => x.id === a.dataset.id); const src = thumbSrc(w); if (src) { ixPv.src = src; ixPv.classList.add("on"); } });
 ix.addEventListener("mouseout", e => { if (e.target.closest(".ix-w")) ixPv.classList.remove("on"); });
 ix.addEventListener("mousemove", e => { ixPv.style.left = Math.min(e.clientX + 24, innerWidth - 230) + "px"; ixPv.style.top = Math.min(e.clientY + 18, innerHeight - 230) + "px"; });
 ix.addEventListener("click", e => { const a = e.target.closest(".ix-w"); if (!a) return; const w = WORKS.find(x => x.id === a.dataset.id); if (!hasPage(w)) { e.preventDefault(); ixPv.classList.remove("on"); openWin(w, e.clientX, e.clientY); } });
