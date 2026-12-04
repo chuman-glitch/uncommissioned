@@ -10,7 +10,7 @@
 <title>About · uncommissioned</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,300..900;1,62..125,300..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=25">
+<link rel="stylesheet" href="assets/style.css?v=26">
 <style>
 .top{padding-top:clamp(56px,9vw,140px)}
 .top h1{grid-column:1/11}
@@ -37,11 +37,14 @@
 .ppl .p{display:block;border-top:1px solid var(--line-2);padding:14px 0 18px}
 .ppl .p b{display:block;font-size:22px;font-weight:400;letter-spacing:-.01em}
 .ppl .p span{font-size:15px;color:var(--dim)}
-.field{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--gap);row-gap:clamp(18px,2vw,28px)}
+.field{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:3px;row-gap:clamp(18px,2vw,28px)}
 .field figure:first-child{grid-column:1/-1}
 .field img{display:block;width:100%;height:auto}
 .field figure:not(:first-child) img{aspect-ratio:3/2;object-fit:cover}
-.field figcaption{font-size:11.5px;line-height:1.4;color:var(--dim);margin-top:6px}
+.field figcaption{font-size:11.5px;line-height:1.4;color:var(--dim);margin-top:6px;padding:0 var(--pad)}
+.field figure:not(:first-child) figcaption{padding:0 10px}
+.field figure:nth-child(2) figcaption{padding-left:var(--pad)}
+.field figure:last-child figcaption{padding-right:var(--pad)}
 .field figcaption i{font-family:var(--serif)}
 .field a:hover img{opacity:.9}
 @media (max-width:860px){.field{grid-template-columns:1fr 1fr}}
@@ -75,7 +78,7 @@
 
   <div class="space-xl"></div>
 
-  <section class="pg">
+  <section>
     <div class="field">
       <figure><img src="img/22-curacao-2026.jpg" alt="A small boat on open water off Curaçao" loading="lazy"><figcaption>Edition 02 began as a sailing expedition between Caribbean islands. Curaçao, 2026</figcaption></figure>
       <figure><a href="work.html?w=02-05"><img src="img/14-carolina-aranibar-fernandez-the-reef-of-our-future-ancestors.jpg" alt="" loading="lazy"></a><figcaption>Carolina Aranibar-Fernandez, <i>The Reef of our Future Ancestors</i>. Curaçao, 2026</figcaption></figure>
@@ -116,7 +119,7 @@
         <div class="p"><b>Chuman Zhang</b><span>Executive Producer. Curator, Edition 02</span></div>
         <div class="p"><b>Jerry Guo</b><span>Creative Director. Curator, Edition 02</span></div>
         <div class="p"><b>Rania Daghmoura</b><span>Assistant Producer</span></div>
-        <div class="p"><b>Sofía De la Parra</b><span>Design</span></div>
+        <div class="p"><b>Sofía De la Parra</b><span>Social media and design</span></div>
         <a class="p" href="https://novocollective.org" target="_blank" rel="noopener"><b>novocollective.org ↗</b><span>The studio behind the project</span></a>
       </div>
     </div>
@@ -125,8 +128,8 @@
   <div class="space-l"></div>
 </main>
 
-<script src="assets/data.js?v=25"></script>
-<script src="assets/site.js?v=25"></script>
+<script src="assets/data.js?v=26"></script>
+<script src="assets/site.js?v=26"></script>
 <script>
 header("About"); footer(); setAccent("signal");
 const A = [
