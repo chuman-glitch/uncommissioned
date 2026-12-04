@@ -15,6 +15,11 @@
 .top{padding-top:clamp(56px,9vw,140px)}
 .top h1{grid-column:1/11}
 .by-novo{grid-column:1/-1;margin-top:clamp(28px,3.5vw,52px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);align-items:baseline;border-top:1px solid var(--fg);border-bottom:1px solid var(--fg);padding:12px 0 14px;transition:background .2s,color .2s,padding .2s}
+.hero-pic{grid-column:1/-1;margin:clamp(28px,3.5vw,52px) calc(-1 * var(--pad)) 0}
+.hero-pic img{display:block;width:100%;height:auto;max-height:86svh;object-fit:cover}
+.hero-pic a:hover img{opacity:.92}
+.hero-pic figcaption{font-size:11.5px;line-height:1.4;color:var(--dim);margin-top:6px;padding:0 var(--pad)}
+.hero-pic figcaption i{font-family:var(--serif)}
 .by-novo .t-meta{grid-column:1/3}
 .by-novo .nm{grid-column:3/10;font-family:var(--serif);font-size:clamp(26px,2.6vw,42px);line-height:1}
 .by-novo .go{grid-column:10/-1;text-align:right;font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--note)}
@@ -58,6 +63,7 @@
 <main>
   <section class="top pg grid">
     <h1 class="t-1">Public art that arrives unannounced, made by artists for whoever finds it.</h1>
+    <figure class="hero-pic"><a href="work.html?w=02-03"><img src="img/03-ailsa-anastatia-terms-and-conditions-2026-sint-jorisbaai-cur.jpg" alt="Tall posts standing among cacti at Sint Jorisbaai, Curaçao"></a><figcaption>Ailsa Anastatia, <i>Terms and Conditions</i>. Curaçao, 2026</figcaption></figure>
     <a class="by-novo" href="https://novocollective.org" target="_blank" rel="noopener"><span class="t-meta">A project by</span><span class="nm">Nōvo Collective</span><span class="go">novocollective.org ↗</span></a>
   </section>
 
