@@ -18,11 +18,9 @@ const workURL = w => `work.html?w=${w.id}`;
 const qs = k => new URLSearchParams(location.search).get(k);
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/* the project's own colour (home page, footnotes). A draft-only picker in
-   the corner tries the options; the choice is remembered in this browser. */
+/* the project's own colour (home page, footnotes): acid. */
 const SIGNALS = {mint:"#9fe0c8", lilac:"#c8bfff", aluminium:"#c9ccc8", paper:"#e9dfb4", acid:"#d6ff3a", flamingo:"#ff6fcf", cyan:"#3fe3ff"};
 let signalName = "acid";
-try { const v = localStorage.getItem("uc-signal2"); if (SIGNALS[v]) signalName = v; } catch (e) {}
 function applySignal(name){
   if (!SIGNALS[name]) name = "acid";
   signalName = name; PALETTE.signal = {bg:SIGNALS[name], ink:"#111"};
@@ -89,27 +87,8 @@ function footer(){
       .then(r => r.json()).then(j => { if (!j.success) throw 0; lf.classList.add("done"); lm.textContent = "Thank you. Please check your inbox to confirm."; })
       .catch(() => { lm.textContent = "Something went wrong. Please try again."; lb.disabled = false; });
   });
-  const d = document.createElement("button");
-  d.className = "draft"; d.type = "button";
-  d.textContent = "Draft: dashed red = to confirm. Click to hide.";
-  d.onclick = () => document.body.classList.toggle("clean");
-  document.body.append(d);
-  const pk = document.createElement("div");
-  pk.className = "picker";
-  pk.innerHTML = `<span>Colour</span>` + Object.entries(SIGNALS).map(([k, v]) => `<button type="button" data-k="${k}" title="${k}" aria-label="${k}" aria-pressed="${k === signalName}" style="background:${v}"></button>`).join("");
-  pk.onclick = e => { const b = e.target.closest("button[data-k]"); if (!b) return; applySignal(b.dataset.k); try { localStorage.setItem("uc-signal2", b.dataset.k); } catch (er) {} pk.querySelectorAll("button[data-k]").forEach(x => x.setAttribute("aria-pressed", x === b)); };
-  document.body.append(pk);
-  /* home only: try the two hero layouts */
-  if (document.querySelector(".poster")) {
-    let hero = "a";
-    try { const v = localStorage.getItem("uc-hero"); if (v === "a" || v === "b") hero = v; } catch (e) {}
-    document.body.dataset.hero = hero;
-    const hp = document.createElement("span");
-    hp.className = "hero-pick";
-    hp.innerHTML = `<span>Hero</span><button type="button" data-h="a" aria-pressed="${hero === "a"}">Full bleed</button><button type="button" data-h="b" aria-pressed="${hero === "b"}">Editorial</button>`;
-    hp.onclick = e => { const b = e.target.closest("button"); if (!b) return; document.body.dataset.hero = b.dataset.h; try { localStorage.setItem("uc-hero", b.dataset.h); } catch (er) {} hp.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); };
-    pk.append(hp);
-  }
+  if (document.querySelector(".poster")) document.body.dataset.hero = "a";
+  document.body.classList.add("clean");
   initNotes();
 }
 

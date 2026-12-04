@@ -37,7 +37,7 @@ const ESSAYS = [
  {
   "id": "betancur-montoya",
   "kind": "Curatorial essay",
-  "title": "Public art, at a crossroads",
+  "title": "",
   "by": "Sebastián Betancur-Montoya",
   "role": "Curator, Editions 01 and 02",
   "ed": "01",
@@ -91,7 +91,7 @@ const ESSAYS = [
  {
   "id": "bythewood-porter",
   "kind": "Curatorial statement",
-  "title": "What the city forgets",
+  "title": "",
   "by": "Taylor Bythewood-Porter",
   "role": "Curator, Edition 01",
   "ed": "01",
@@ -200,3 +200,6 @@ const ESSAYS = [
   "img": "uc-kara-rooney-01.jpg"
  }
 ];
+
+/* an essay with no title of its own is headed by its kind */
+ESSAYS.forEach(e => { if (!e.title) e.title = e.kind; });
